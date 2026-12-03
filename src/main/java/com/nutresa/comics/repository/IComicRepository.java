@@ -9,4 +9,7 @@ import com.nutresa.comics.model.Comic;
 
 @Repository
 public interface IComicRepository extends JpaRepository<Comic, UUID> {
+
+    
+    boolean existsByEditorialId(UUID editorialId);
 }
