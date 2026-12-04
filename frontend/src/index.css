@@ -62,6 +62,69 @@
   background-size: 10px 10px;
 }
 
+/* Piezas reutilizables por las dos vistas */
+@layer components {
+  /* Campo de texto: contorno de tinta; al enfocarlo se "levanta" con sombra */
+  .entrada {
+    @apply w-full border-2 border-tinta bg-papel px-3 py-2 text-base font-normal transition-[box-shadow,background-color] duration-150 focus:bg-white focus:shadow-boton;
+  }
+
+  /* Marco de la tabla: una gran viñeta (solo en pantallas medianas o más) */
+  .marco-tabla {
+    @apply md:border-3 md:border-tinta md:bg-white md:shadow-vineta;
+  }
+
+  .tabla-vinetas {
+    @apply w-full border-collapse text-left;
+  }
+
+  .tabla-vinetas th {
+    @apply bg-tinta px-4 py-3 font-rotulo text-lg font-normal tracking-wider text-papel;
+  }
+
+  .tabla-vinetas td {
+    @apply border-t-2 border-tinta px-4 py-3 align-middle;
+  }
+
+  .tabla-vinetas tbody tr {
+    @apply bg-white transition-colors duration-150 hover:bg-amarillo-pow/20;
+  }
+
+  /*
+   * En celular la tabla se convierte en una pila de viñetas: cada fila es
+   * una tarjeta y cada celda muestra su título con data-label.
+   */
+  @media (width < 48rem) {
+    .tabla-vinetas,
+    .tabla-vinetas tbody,
+    .tabla-vinetas tr,
+    .tabla-vinetas td {
+      display: block;
+    }
+
+    .tabla-vinetas thead {
+      @apply sr-only;
+    }
+
+    .tabla-vinetas tbody tr {
+      @apply mb-5 border-3 border-tinta shadow-boton;
+    }
+
+    .tabla-vinetas td {
+      @apply flex items-center justify-between gap-4 border-t border-dashed border-tinta/40 py-2.5 text-right;
+    }
+
+    .tabla-vinetas td:first-child {
+      @apply border-t-0;
+    }
+
+    .tabla-vinetas td::before {
+      content: attr(data-label);
+      @apply text-left text-xs font-bold tracking-wide text-tinta/70;
+    }
+  }
+}
+
 /*
  * Alias temporales para que App.css siga funcionando mientras
  * rediseñamos cada parte (se eliminan en los siguientes pasos).

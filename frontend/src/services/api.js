@@ -3,10 +3,16 @@ const BASE_URL = 'http://localhost:8080/api';
 
 // Función genérica que hace la petición con fetch y maneja la respuesta.
 async function request(path, options = {}) {
-  const response = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
+  let response;
+  try {
+    response = await fetch(`${BASE_URL}${path}`, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options,
+    });
+  } catch {
+    // fetch solo falla así cuando no hay conexión con el servidor
+    throw new Error('No se pudo conectar con la API. Revisa que el back-end esté encendido en el puerto 8080.');
+  }
 
   if (!response.ok) {
     // Spring devuelve un JSON de error con el campo "message" (si existe).

@@ -1,10 +1,10 @@
 /*
- * Estilos provisionales de formularios y tablas (se reemplazan por Tailwind
- * en los pasos 3 y 4). Van en @layer components para que las clases de
- * Tailwind (capa utilities) tengan prioridad sobre ellos.
+ * Estilos provisionales de la vista de Cómics (se reemplazan por Tailwind en
+ * el paso 4). Solo aplican dentro de la clase .legado y van en
+ * @layer components para que las clases de Tailwind tengan prioridad.
  */
 @layer components {
-  button {
+  .legado button {
     padding: 0.45rem 0.9rem;
     border: none;
     border-radius: 6px;
@@ -14,25 +14,25 @@
     cursor: pointer;
   }
 
-  button:hover {
+  .legado button:hover {
     filter: brightness(0.9);
   }
 
-  button.secundario {
+  .legado button.secundario {
     background: #757575;
   }
 
-  button.peligro {
+  .legado button.peligro {
     background: #424242;
   }
 
-  .acciones {
+  .legado .acciones {
     display: flex;
     gap: 0.5rem;
   }
 
 
-  .formulario {
+  .legado .formulario {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1rem;
@@ -43,13 +43,13 @@
     border-radius: 10px;
   }
 
-  .formulario h3,
-  .formulario .acciones {
+  .legado .formulario h3,
+  .legado .formulario .acciones {
     grid-column: 1 / -1;
     margin: 0;
   }
 
-  .formulario label {
+  .legado .formulario label {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
@@ -57,14 +57,14 @@
     font-weight: 600;
   }
 
-  .formulario label.checkbox {
+  .legado .formulario label.checkbox {
     flex-direction: row;
     align-items: center;
     align-self: end;
   }
 
-  .formulario input,
-  .formulario select {
+  .legado .formulario input,
+  .legado .formulario select {
     padding: 0.5rem;
     border: 1px solid var(--color-borde);
     border-radius: 6px;
@@ -72,7 +72,7 @@
     font-weight: normal;
   }
 
-  .error {
+  .legado .error {
     padding: 0.75rem 1rem;
     border-radius: 6px;
     background: #ffebee;
@@ -80,7 +80,7 @@
   }
 
 
-  table {
+  .legado table {
     width: 100%;
     border-collapse: collapse;
     background: white;
@@ -88,19 +88,19 @@
     overflow: hidden;
   }
 
-  th,
-  td {
+  .legado th,
+  .legado td {
     padding: 0.65rem 0.8rem;
     border-bottom: 1px solid var(--color-borde);
     text-align: left;
   }
 
-  th {
+  .legado th {
     background: #212121;
     color: white;
   }
 
-  tbody tr:hover {
+  .legado tbody tr:hover {
     background: #fafafa;
   }
 }

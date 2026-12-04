@@ -101,7 +101,7 @@ function Comics() {
   };
 
   return (
-    <section>
+    <section className="legado">
       <TituloVineta texto="Cómics" onomatopeya="¡ZAS!" />
 
       <form className="formulario" onSubmit={manejarEnvio}>
