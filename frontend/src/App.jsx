@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
+import Encabezado from './components/layout/Encabezado';
 import Editoriales from './components/Editoriales';
 import Comics from './components/Comics';
 import './App.css';
@@ -8,24 +10,17 @@ function App() {
   const [vista, setVista] = useState('editoriales');
 
   return (
-    <div className="app">
-      <header className="encabezado">
-        <h1>💥 Universo Cómic</h1>
-        <nav>
-          <button
-            className={vista === 'editoriales' ? 'activo' : ''}
-            onClick={() => setVista('editoriales')}
-          >
-            Editoriales
-          </button>
-          <button className={vista === 'comics' ? 'activo' : ''} onClick={() => setVista('comics')}>
-            Cómics
-          </button>
-        </nav>
-      </header>
+    // reducedMotion="user": si el sistema pide reducir movimiento, Motion
+    // quita las animaciones de transformación.
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen">
+        <Encabezado vista={vista} onCambiarVista={setVista} />
 
-      <main>{vista === 'editoriales' ? <Editoriales /> : <Comics />}</main>
-    </div>
+        <main className="mx-auto max-w-6xl px-6 pb-16 sm:px-8">
+          {vista === 'editoriales' ? <Editoriales /> : <Comics />}
+        </main>
+      </div>
+    </MotionConfig>
   );
 }
 

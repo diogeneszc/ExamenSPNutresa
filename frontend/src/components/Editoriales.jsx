@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { editorialesApi } from '../services/api';
+import TituloVineta from './ui/TituloVineta';
 
-// Valores iniciales del formulario (los 5 atributos de Editorial)
+
 const FORMULARIO_VACIO = {
   nombre: '',
   paisOrigen: '',
@@ -24,7 +25,7 @@ function Editoriales() {
     }
   };
 
-  // Al montar el componente se cargan las editoriales desde la API
+  
   useEffect(() => {
     cargarEditoriales();
   }, []);
@@ -81,7 +82,7 @@ function Editoriales() {
 
   return (
     <section>
-      <h2>Editoriales</h2>
+      <TituloVineta texto="Editoriales" onomatopeya="¡POW!" />
 
       <form className="formulario" onSubmit={manejarEnvio}>
         <h3>{idEditando ? 'Editar editorial' : 'Nueva editorial'}</h3>

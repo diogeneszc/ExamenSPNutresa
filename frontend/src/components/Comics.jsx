@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { comicsApi, editorialesApi } from '../services/api';
+import TituloVineta from './ui/TituloVineta';
 
-// Valores iniciales del formulario (los 5 atributos de Comic + la editorial)
+
 const FORMULARIO_VACIO = {
   titulo: '',
   numeroEdicion: '',
@@ -13,9 +14,9 @@ const FORMULARIO_VACIO = {
 
 function Comics() {
   const [comics, setComics] = useState([]);
-  const [editoriales, setEditoriales] = useState([]); // opciones del <select>
+  const [editoriales, setEditoriales] = useState([]); 
   const [formulario, setFormulario] = useState(FORMULARIO_VACIO);
-  const [idEditando, setIdEditando] = useState(null); // null = creando
+  const [idEditando, setIdEditando] = useState(null); 
   const [error, setError] = useState('');
 
   const cargarComics = async () => {
@@ -34,7 +35,7 @@ function Comics() {
     }
   };
 
-  // Al montar el componente se cargan los cómics y las editoriales para el <select>
+ 
   useEffect(() => {
     cargarComics();
     cargarEditoriales();
@@ -53,7 +54,7 @@ function Comics() {
   const manejarEnvio = async (e) => {
     e.preventDefault();
     setError('');
-    // El back espera la editorial como objeto: { "editorial": { "id": "..." } }
+   
     const datos = {
       titulo: formulario.titulo,
       numeroEdicion: Number(formulario.numeroEdicion),
@@ -101,7 +102,7 @@ function Comics() {
 
   return (
     <section>
-      <h2>Cómics</h2>
+      <TituloVineta texto="Cómics" onomatopeya="¡ZAS!" />
 
       <form className="formulario" onSubmit={manejarEnvio}>
         <h3>{idEditando ? 'Editar cómic' : 'Nuevo cómic'}</h3>
