@@ -49,21 +49,6 @@
     background-size: 14px 14px;
   }
 
-  /*
-   * Grano de papel: ruido generado con el filtro SVG feTurbulence, encima de
-   * todo, muy tenue y sin bloquear los clics.
-   */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    pointer-events: none;
-    opacity: 0.07;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  }
-
   /* Quien pide reducir el movimiento ve todo quieto */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -93,7 +78,7 @@
 @layer components {
   /* Campo de texto: contorno de tinta; al enfocarlo se "levanta" con sombra */
   .entrada {
-    @apply w-full border-2 border-tinta bg-papel px-3 py-2 text-base font-normal transition-[box-shadow,background-color] duration-150 focus:bg-white focus:shadow-boton;
+    @apply w-full border-2 border-tinta bg-papel px-3 py-2 text-base font-normal transition-[box-shadow,background-color] duration-150 placeholder:text-tinta/50 focus:bg-white focus:shadow-boton;
   }
 
   /* Marco de la tabla: una gran viñeta (solo en pantallas medianas o más) */
