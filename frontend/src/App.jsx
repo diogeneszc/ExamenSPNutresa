@@ -3,7 +3,6 @@ import { MotionConfig } from 'motion/react';
 import Encabezado from './components/layout/Encabezado';
 import Editoriales from './components/Editoriales';
 import Comics from './components/Comics';
-import './App.css';
 
 function App() {
   // Vista activa: 'editoriales' o 'comics'

@@ -124,15 +124,3 @@
     }
   }
 }
-
-/*
- * Alias temporales para que App.css siga funcionando mientras
- * rediseñamos cada parte (se eliminan en los siguientes pasos).
- */
-:root {
-  --color-primario: var(--color-rojo-benday);
-  --color-primario-oscuro: #8e0000;
-  --color-fondo: var(--color-papel);
-  --color-texto: var(--color-tinta);
-  --color-borde: #dcdce0;
-}
