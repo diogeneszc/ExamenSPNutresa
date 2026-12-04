@@ -6,6 +6,9 @@ import Campo from './ui/Campo';
 import Boton from './ui/Boton';
 import MensajeError from './ui/MensajeError';
 import Explosion from './ui/Explosion';
+import Aviso from './ui/Aviso';
+import { useAviso } from '../hooks/useAviso';
+import { subirAlFormulario } from '../utils/desplazamiento';
 import PortadaComic from './ui/PortadaComic';
 
 const FORMULARIO_VACIO = {
@@ -33,6 +36,7 @@ function Comics() {
   const [formulario, setFormulario] = useState(FORMULARIO_VACIO);
   const [idEditando, setIdEditando] = useState(null);
   const [error, setError] = useState('');
+  const [aviso, mostrarAviso] = useAviso();
 
   const cargarComics = async () => {
     try {
@@ -83,6 +87,7 @@ function Comics() {
       } else {
         await comicsApi.crear(datos);
       }
+      mostrarAviso(idEditando ? '¡BAM!' : '¡ZAS!', idEditando ? 'Cambios guardados' : 'Cómic creado');
       limpiarFormulario();
       cargarComics();
     } catch (e) {
@@ -100,7 +105,7 @@ function Comics() {
       esPrimeraEdicion: comic.esPrimeraEdicion ?? false,
       editorialId: comic.editorial?.id ?? '',
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    subirAlFormulario();
   };
 
   const eliminar = async (comic) => {
@@ -109,6 +114,7 @@ function Comics() {
     try {
       await comicsApi.eliminar(comic.id);
       if (idEditando === comic.id) limpiarFormulario();
+      mostrarAviso('¡PUF!', 'Cómic eliminado');
       cargarComics();
     } catch (e) {
       setError(e.message);
@@ -321,6 +327,7 @@ function Comics() {
           </tbody>
         </table>
       </div>
+      <Aviso aviso={aviso} />
     </section>
   );
 }

@@ -49,6 +49,33 @@
     background-size: 14px 14px;
   }
 
+  /*
+   * Grano de papel: ruido generado con el filtro SVG feTurbulence, encima de
+   * todo, muy tenue y sin bloquear los clics.
+   */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  /* Quien pide reducir el movimiento ve todo quieto */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   /* Foco de teclado siempre visible */
   :focus-visible {
     outline: 3px solid var(--color-cian-imprenta);
@@ -91,6 +118,22 @@
   }
 
   /*
+   * Narrativa de scroll: cada fila se "imprime" (sube, se endereza y aparece)
+   * mientras entra a la pantalla. animation-timeline: view() liga el avance
+   * de la animación al scroll, sin JavaScript. Solo si el navegador lo
+   * soporta y el usuario no pidió reducir el movimiento.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tabla-vinetas tbody tr {
+        animation: imprimir-vineta linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  /*
    * En celular la tabla se convierte en una pila de viñetas: cada fila es
    * una tarjeta y cada celda muestra su título con data-label.
    */
@@ -122,5 +165,16 @@
       content: attr(data-label);
       @apply text-left text-xs font-bold tracking-wide text-tinta/70;
     }
+  }
+}
+
+@keyframes imprimir-vineta {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-1.5deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

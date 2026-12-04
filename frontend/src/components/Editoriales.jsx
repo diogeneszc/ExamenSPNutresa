@@ -6,6 +6,9 @@ import Campo from './ui/Campo';
 import Boton from './ui/Boton';
 import MensajeError from './ui/MensajeError';
 import Explosion from './ui/Explosion';
+import Aviso from './ui/Aviso';
+import { useAviso } from '../hooks/useAviso';
+import { subirAlFormulario } from '../utils/desplazamiento';
 
 const FORMULARIO_VACIO = {
   nombre: '',
@@ -20,6 +23,7 @@ function Editoriales() {
   const [formulario, setFormulario] = useState(FORMULARIO_VACIO);
   const [idEditando, setIdEditando] = useState(null); // null = creando
   const [error, setError] = useState('');
+  const [aviso, mostrarAviso] = useAviso();
 
   const cargarEditoriales = async () => {
     try {
@@ -53,6 +57,7 @@ function Editoriales() {
       } else {
         await editorialesApi.crear(datos);
       }
+      mostrarAviso(idEditando ? '¡BAM!' : '¡ZAS!', idEditando ? 'Cambios guardados' : 'Editorial creada');
       limpiarFormulario();
       cargarEditoriales();
     } catch (e) {
@@ -70,7 +75,7 @@ function Editoriales() {
       activa: editorial.activa ?? false,
     });
     // Llevar al usuario al formulario
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    subirAlFormulario();
   };
 
   const eliminar = async (editorial) => {
@@ -79,6 +84,7 @@ function Editoriales() {
     try {
       await editorialesApi.eliminar(editorial.id);
       if (idEditando === editorial.id) limpiarFormulario();
+      mostrarAviso('¡PUF!', 'Editorial eliminada');
       cargarEditoriales();
     } catch (e) {
       setError(e.message);
@@ -240,6 +246,7 @@ function Editoriales() {
           </tbody>
         </table>
       </div>
+      <Aviso aviso={aviso} />
     </section>
   );
 }
